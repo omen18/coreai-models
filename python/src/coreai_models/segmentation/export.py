@@ -246,7 +246,7 @@ def main() -> None:
             args.group_size if args.group_size is not None else defaults.text_group_size
         )
 
-        config = SegmentationExportConfig(
+        seg_config = SegmentationExportConfig(
             hf_model_id=hf_model_id,
             image_size=image_size,
             max_text_seq_len=args.max_text_seq_len,
@@ -260,19 +260,19 @@ def main() -> None:
         )
         if args.dry_run:
             print("Dry run — resolved export config:")
-            print(f"  model:             {config.hf_model_id}")
-            print(f"  image_size:        {config.image_size}")
-            print(f"  max_text_seq_len:  {config.max_text_seq_len}")
-            print(f"  image_n_bits:      {config.image_n_bits}")
-            print(f"  image_group_size:  {config.image_group_size}")
-            print(f"  text_n_bits:       {config.text_n_bits}")
-            print(f"  text_group_size:   {config.text_group_size}")
-            print(f"  output_dir:        {config.output_dir}")
-            if config.output_name:
-                print(f"  output_name:       {config.output_name}")
-            print(f"  overwrite:         {config.overwrite}")
+            print(f"  model:             {seg_config.hf_model_id}")
+            print(f"  image_size:        {seg_config.image_size}")
+            print(f"  max_text_seq_len:  {seg_config.max_text_seq_len}")
+            print(f"  image_n_bits:      {seg_config.image_n_bits}")
+            print(f"  image_group_size:  {seg_config.image_group_size}")
+            print(f"  text_n_bits:       {seg_config.text_n_bits}")
+            print(f"  text_group_size:   {seg_config.text_group_size}")
+            print(f"  output_dir:        {seg_config.output_dir}")
+            if seg_config.output_name:
+                print(f"  output_name:       {seg_config.output_name}")
+            print(f"  overwrite:         {seg_config.overwrite}")
             return
-        bundle_path = export_segmentation(config)
+        bundle_path = export_segmentation(seg_config)
 
     print(f"Export complete: {bundle_path}")
 

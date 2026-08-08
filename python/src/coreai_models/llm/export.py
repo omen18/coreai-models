@@ -8,6 +8,7 @@
 import argparse
 import logging
 from pathlib import Path
+from typing import Literal, cast
 
 import yaml
 from coreai_opt.palettization.config.palettization_config import KMeansPalettizerConfig
@@ -355,7 +356,7 @@ def _resolve_export_config(args: argparse.Namespace) -> ExportConfig:
 
     return ExportConfig(
         hf_model_id=hf_model_id,
-        variant=variant,
+        variant=cast(Literal["macOS", "iOS"], variant),
         compression=compression,
         max_context_length=max_context_length,
         compute_precision=compute_precision,

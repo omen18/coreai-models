@@ -101,7 +101,7 @@ def quantize_pytorch_model(
     dynamic_shapes: dict,
     quantization_config: dict,
     calibration_data_fn: Callable[[], list] | None = None,
-    export_backend: object | None = None,
+    export_backend: "ExportBackend | None" = None,
     mmap_dir: str | None = None,
 ) -> nn.Module:
     """

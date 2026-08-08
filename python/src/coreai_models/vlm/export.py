@@ -809,14 +809,14 @@ def main() -> None:
     if not args.model:
         parser.error("model is required (unless using --list-models)")
 
-    spec = SUPPORTED_MODELS.get(args.model)
-    if spec is None:
+    target_spec = SUPPORTED_MODELS.get(args.model)
+    if target_spec is None:
         raise SystemExit(
             f"Error: '{args.model}' is not a supported VLM short-name. "
             f"Available: {', '.join(SUPPORTED_MODELS)}. Run --list-models."
         )
 
-    bundle_path = asyncio.run(_run(spec, args))
+    bundle_path = asyncio.run(_run(target_spec, args))
     print(f"\nExport complete: {bundle_path.resolve()}")
 
 
