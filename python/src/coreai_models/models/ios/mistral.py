@@ -173,6 +173,7 @@ class MistralExtend(nn.Module):
 
         self.prefill_mode = False
 
+        self.lm_head: nn.Linear | None
         if not config.tie_word_embeddings:
             self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
         else:
@@ -183,7 +184,7 @@ class MistralExtend(nn.Module):
         head_dim = (
             getattr(config, "head_dim", None) or config.hidden_size // config.num_attention_heads
         )
-        rope_theta = resolve_rope_theta(config)
+        rope_theta = resolve_rope_theta(config) or 10000.0
         self.rope = RoPECache(head_dim, config.max_position_embeddings, rope_theta)
 
     def forward(

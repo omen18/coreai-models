@@ -342,7 +342,8 @@ async def export_ios_model(
     """
     max_context_length = getattr(export_config, "max_context_length", None)
     if max_context_length is None:
-        max_context_length = getattr(config, "max_position_embeddings", 2048)
+        max_context_length = int(getattr(config, "max_position_embeddings", 2048))
+    assert max_context_length is not None
 
     vocab_size = config.vocab_size
 

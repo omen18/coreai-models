@@ -193,11 +193,12 @@ async def _async_export_model(config: ExportConfig) -> str:
     )
 
     with temp_dir_ctx as temp_dir:
+        assert model_class is not None
         if use_memory_efficient:
             assert temp_dir is not None  # nullcontext yields None only when not memory-efficient
             layer_mmap_dir = os.path.join(temp_dir, "layers")
             os.makedirs(layer_mmap_dir, exist_ok=True)
-            model = model_class.from_hf_memory_efficient(
+            model = model_class.from_hf_memory_efficient(  # type: ignore[attr-defined]
                 config.hf_model_id,
                 max_context_length=max_context_length,
                 target_dtype=target_dtype,
@@ -207,7 +208,7 @@ async def _async_export_model(config: ExportConfig) -> str:
                 hf_state_dict_prefix=entry.hf_state_dict_prefix,
             )
         else:
-            model = model_class.from_hf(
+            model = model_class.from_hf(  # type: ignore[attr-defined]
                 config.hf_model_id,
                 max_context_length=max_context_length,
                 target_dtype=target_dtype,
@@ -300,6 +301,7 @@ async def _async_export_model(config: ExportConfig) -> str:
             position_ids = (
                 torch.arange(query_len).to(torch.uint16).unsqueeze(0).expand(batch_size, query_len)
             )
+            assert effective_max_ctx is not None
             in_step = torch.zeros((1,), dtype=torch.int32)
             causal_mask = torch.zeros(1, effective_max_ctx, 1, query_len, dtype=torch.float16)
             if hasattr(hf_config, "head_dim") and isinstance(hf_config.head_dim, int):

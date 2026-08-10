@@ -34,7 +34,7 @@ logger = logging.getLogger(__name__)
 
 # Composite ops that are externalized (kept as named composites in the MLIR graph
 # rather than being inlined/decomposed).
-_EXTERNALIZE_SPECS = [
+_EXTERNALIZE_SPECS: list[type | coreai_torch.ExternalizeSpec] = [
     coreai_torch.ExternalizeSpec(
         target_class=coreai_torch.composite_ops.GatherMM,
         composite_op_name="gather_mm",
@@ -218,7 +218,8 @@ def export_macos_model(
     """
     max_context_length = getattr(export_config, "max_context_length", None)
     if max_context_length is None:
-        max_context_length = getattr(config, "max_position_embeddings", 2048)
+        max_context_length = int(getattr(config, "max_position_embeddings", 2048))
+    assert max_context_length is not None
 
     # Determine target dtype from the model parameters
     target_dtype = next(model.parameters()).dtype
