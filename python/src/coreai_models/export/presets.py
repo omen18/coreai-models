@@ -190,3 +190,31 @@ def list_macos_presets() -> list[str]:
 def list_ios_presets() -> list[str]:
     """List all available iOS preset names."""
     return sorted(IOS_PRESETS.keys())
+
+
+def has_preset(name: str) -> bool:
+    """Check if a preset name is registered.
+
+    Args:
+        name: Preset name (e.g., ``"4bit"``, ``"none"``)
+
+    Returns:
+        True if preset exists, False otherwise
+    """
+    return name in MACOS_PRESETS or name in IOS_PRESETS
+
+
+def get_preset_description(name: str) -> str:
+    """Get the description of a quantization preset by name.
+
+    Args:
+        name: Preset name (e.g., ``"4bit"``, ``"none"``)
+
+    Returns:
+        String description of the preset
+
+    Raises:
+        KeyError: If the preset name is not found
+    """
+    preset = get_preset(name)
+    return str(preset.get("description", ""))
